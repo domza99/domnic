@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101522"><meta name="description" content="Play Word Chain Reaction with 4 players in real time.">
+<title>Word Chain Reaction</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div class="brand"><div class="brand-mark">W</div><div><strong>WORD CHAIN</strong><small>REACTION</small></div></div><div class="online"><span></span> LIVE MULTIPLAYER</div></header>
+<main>
+<section id="home" class="panel hero-panel">
+  <div class="eyebrow">⚡ THE 4-PLAYER WORD BATTLE</div><h1>One word.<br><span>One chain.</span><br>One winner.</h1>
+  <p class="intro">Challenge three friends. Build the word chain. Keep your turn under 30 seconds.</p>
+  <label for="playerName">YOUR PLAYER NAME</label><input id="playerName" maxlength="18" autocomplete="nickname" placeholder="Enter your name">
+  <div class="actions"><button id="createBtn" class="primary">＋ HOST A GAME</button><div class="join-row"><input id="roomCodeInput" maxlength="6" placeholder="ROOM CODE" aria-label="Room code"><button id="joinBtn" class="secondary">JOIN</button></div></div>
+  <div class="rules"><div><b>4</b><small>PLAYERS</small></div><div><b>30s</b><small>PER TURN</small></div><div><b>EN</b><small>DICTIONARY</small></div></div>
+  <p class="tiny">A real-time game that opens in your browser from a WhatsApp link.</p>
+</section>
+<section id="lobby" class="panel hidden">
+  <div class="eyebrow">ROOM LOBBY</div><h2>Gather your crew.</h2><p class="muted">Share the room link or code with three friends.</p>
+  <div class="room-code-wrap"><div><small>ROOM CODE</small><strong id="roomCode">------</strong></div><button id="copyCodeBtn" class="secondary small">COPY</button></div>
+  <button id="shareBtn" class="whatsapp">↗ SHARE ON WHATSAPP</button>
+  <div class="section-head"><b>PLAYERS</b><span id="playerCount">1 / 4</span></div><div id="lobbyPlayers" class="players"></div>
+  <p id="lobbyMessage" class="muted center">Waiting for players...</p><button id="startBtn" class="primary full" disabled>START GAME</button>
+  <button class="text-button" id="leaveLobbyBtn">Leave room</button>
+</section>
+<section id="game" class="panel hidden">
+  <div class="game-head"><div><div class="eyebrow">WORD CHAIN REACTION</div><span class="room-pill" id="gameRoomCode"></span></div><div class="round-tag">4 PLAYERS</div></div>
+  <div class="timer-wrap"><div class="timer" id="timer">30</div><small>SECONDS LEFT</small></div>
+  <div class="chain-card"><small>LAST ACCEPTED WORD</small><div id="currentWord" class="current-word">APPLE</div><div class="required">NEXT WORD STARTS WITH <b id="requiredLetter">E</b></div></div>
+  <div id="turnBanner" class="turn-banner">Waiting for the first turn...</div>
+  <form id="wordForm" class="word-form"><input id="wordInput" maxlength="24" autocomplete="off" placeholder="Type your word..." disabled><button id="submitBtn" class="primary" disabled>PLAY WORD</button></form>
+  <p id="wordFeedback" class="feedback" aria-live="polite"></p>
+  <div class="section-head"><b>PLAYERS</b><span id="activeCount">4 ACTIVE</span></div><div id="gamePlayers" class="players"></div>
+  <div class="last-message" id="gameMessage">Game is ready.</div>
+  <button id="shareGameBtn" class="secondary full">SHARE GAME LINK</button>
+</section>
+<section id="finished" class="panel hidden finish-panel"><div class="trophy">🏆</div><div class="eyebrow">GAME COMPLETE</div><h2 id="winnerTitle">Champion!</h2><p id="winnerMessage" class="muted">The last player standing wins.</p><div id="finalPlayers" class="players"></div><button id="homeBtn" class="primary full">BACK TO HOME</button></section>
+</main><footer>WORD CHAIN REACTION <span>•</span> FOUR PLAYERS. ONE CHAMPION.</footer>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
